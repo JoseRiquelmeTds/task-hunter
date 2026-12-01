@@ -8,7 +8,11 @@
       "Bash(git push origin HEAD:main:*)",
       "Bash(git push origin master:*)",
       "Bash(gh pr merge:*)",
-      "Bash(gh pr ready:*)"
+      "Bash(gh pr ready:*)",
+      "Bash(git push origin develop:*)",
+      "Bash(git push origin HEAD:develop:*)",
+      "Bash(gh pr review:*)",
+      "mcp__Atlassian_MCP__executeDestructive"
     ]
   }
 }

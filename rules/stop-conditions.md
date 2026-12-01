@@ -1,6 +1,6 @@
 # Condições de parada
 
-> **Status: pendente.** Rascunho tirado da especificação.
+> **Status: rascunho em uso na etapa 2.** O limite de escopo é provisório e deve ser validado pelo José nas primeiras execuções do `/th-work`.
 
 Usado pelo subagente do `/th-work`. Se qualquer condição abaixo for atingida, o subagente:
 
@@ -11,7 +11,7 @@ Usado pelo subagente do `/th-work`. Se qualquer condição abaixo for atingida, 
 | Condição | Como reconhecer |
 | --- | --- |
 | Descrição ambígua demais | não dá para escrever critérios de aceite no `plan.md` sem inventar requisito |
-| Escopo acima do limite | limite a definir (ex.: número de arquivos ou linhas alteradas) |
-| Mudança de schema ou migration | o plano exige alterar schema, migration ou dados persistidos |
+| Escopo acima do limite | **provisório:** mais de 10 arquivos fora de `tests/` ou mais de 400 linhas alteradas fora de `tests/` (`git diff --stat origin/develop`) |
+| Mudança de schema ou migration | o plano exige alterar schema, migration ou dados persistidos. No dell-ddm, qualquer arquivo novo ou alterado em `backend/*/alembic/` |
 | Contrato de API com outro time | muda request ou response de uma API consumida por outro time |
 | Testes não rodam localmente | a suíte não sobe ou depende de ambiente real |

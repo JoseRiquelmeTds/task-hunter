@@ -53,7 +53,7 @@ Encontra as tasks do IDD que o Task-Hunter pode executar e gera um ranking. **Et
     - os sinais de exclusão que mais apareceram;
     - o caminho do `ranking.md`.
 
-    Na etapa 1, termine dizendo que o `/th-work` ainda não está disponível. **Não** pergunte se quer iniciar tasks.
+    Termine perguntando se quer iniciar a primeira candidata com `/th-work 1`. Na etapa 2, o `/th-work` aceita só uma task por vez. **Não** inicie nada a partir desta skill.
 
 ## Proibido nesta skill
 

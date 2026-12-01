@@ -35,6 +35,7 @@ task-hunter/
     skills/
       th-hunt/SKILL.md
       th-work/SKILL.md
+      th-work/subagent.md    # protocolo que o subagente lê e segue
       th-resume/SKILL.md
       th-clear-all/SKILL.md
       th-clear/SKILL.md
@@ -42,10 +43,11 @@ task-hunter/
     ranking.md
     plan.md
     decisions.md
+    pr-body.md               # corpo do PR, segue o template do dell-ddm
   rules/
     exclusion-signals.md     # pendente
     ranking-rubric.md        # pendente
-    stop-conditions.md       # pendente
+    stop-conditions.md       # rascunho em uso, limite de escopo provisório
 ```
 
 As skills rodam dentro do repositório dell-ddm. Por isso, elas precisam ser instaladas como skills de usuário (por exemplo, com symlink de `.claude/skills/th-*` para `~/.claude/skills/`) ou copiadas para o `.claude/` do dell-ddm. **Pendente:** escolher o método.
@@ -75,6 +77,7 @@ Cada entrada tem: **contexto**, **opções consideradas**, **escolha**, **motivo
 1. **Filtro por JQL:** projeto IDD, sem responsável, status "Tarefas pendentes" (na JQL, use o id: `status = 10023`; o nome não é aceito).
 2. **Julgamento pelo modelo:** a task é de backend (independente da label)? Pode ser feita sem VDI ou outra restrição? Algumas restrições são substituíveis (mock, docker, dado local) e outras são impeditivas. Essa avaliação acontece no `/th-hunt` e segue `rules/exclusion-signals.md`.
 3. **Ao iniciar uma task:** atribuir ao José e mudar o status de "Tarefas pendentes" para "Em desenvolvimento". Isso é feito pelo núcleo **antes** de disparar o subagente.
+   - No IDD, o status "Em desenvolvimento" se chama **"Em Andamento" (id `3`)**. O núcleo escolhe a transição pelo status de destino, não pelo nome.
 
 O agente não comenta no ticket e não faz nenhuma outra transição de status.
 
@@ -96,9 +99,20 @@ O agente não comenta no ticket e não faz nenhuma outra transição de status.
 
 - [x] **Sinais de exclusão** (`rules/exclusion-signals.md`). Todos impeditivos, exceto dependências que sobem localmente com docker (substituível). O Docker fica disponível para o agente, só para recursos locais.
 - [x] **Rubrica de ranking** (`rules/ranking-rubric.md`). Pesos: sprint 4, prioridade 4, desbloqueio 4, clareza 3, tamanho 2, idade 4. Desempate pela task mais antiga.
-- [ ] **Condições de parada** (`rules/stop-conditions.md`). Rascunho: descrição ambígua demais; escopo acima do limite; mudança de schema ou migration; contrato de API com outro time; testes que não rodam localmente.
-- [ ] **Convenções do dell-ddm.** Levantar o padrão de nome de branch, a mensagem de commit com o ID da task, o template de PR e o comando da suíte de testes.
+- [ ] **Condições de parada** (`rules/stop-conditions.md`). Rascunho em uso na etapa 2. Falta o José validar o limite de escopo provisório (10 arquivos ou 400 linhas fora de `tests/`).
+- [x] **Convenções do dell-ddm.** Ver a seção "Convenções do dell-ddm".
 - [ ] **Instalação das skills.** Decidir entre symlink em `~/.claude/skills/` e cópia para o dell-ddm.
+
+## Convenções do dell-ddm
+
+Levantadas do histórico do repositório em 01/12/2026.
+
+- **Branch base:** `develop`. `develop` e `main` são protegidas.
+- **Nome da branch:** `task/idd-<número>-<slug-em-inglês>` (ex.: `task/idd-1252-category-sort-once-per-table`).
+- **Commits:** Conventional Commits em inglês, `tipo(escopo): descrição` (ex.: `feat(catalog): ...`, `test(llm-service): ...`). O ID da task vai na branch e no título do PR, não no commit.
+- **PR:** título `IDD-<número>: <resumo em inglês>`. Corpo segue `.github/PULL_REQUEST_TEMPLATE.md` do dell-ddm, espelhado em `templates/pr-body.md`.
+- **Testes:** cada serviço tem a própria suíte (`cd backend/<serviço> && python -m pytest tests/`). A tabela completa está em `.claude/skills/th-work/subagent.md`.
+- **Schema:** mudanças de schema ficam só em revisões do Alembic (`backend/*/alembic/`). Isso é condição de parada.
 
 ## Ordem de construção
 
